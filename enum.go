@@ -20,7 +20,7 @@ type IntegerEnum interface {
 	~uint8 | ~uint16 | ~uint32 | ~uint64 | ~int | ~int8 | ~int16 | ~int32 | ~int64
 }
 
-type Option struct {
+type EnumOption struct {
 	Value int64  `json:"value"`
 	Label string `json:"label"`
 }
@@ -97,15 +97,15 @@ func EnumUnmarshalText[T comparable](values map[string]T, data []byte, dst *T) e
 	return nil
 }
 
-func EnumOptions[T IntegerEnum](names map[T]string) []Option {
-	opts := make([]Option, 0, len(names))
+func EnumOptions[T IntegerEnum](names map[T]string) []EnumOption {
+	opts := make([]EnumOption, 0, len(names))
 	for v, name := range names {
-		opts = append(opts, Option{
+		opts = append(opts, EnumOption{
 			Value: int64(v),
 			Label: name,
 		})
 	}
-	slices.SortFunc(opts, func(a, b Option) int {
+	slices.SortFunc(opts, func(a, b EnumOption) int {
 		return cmp.Compare(a.Value, b.Value)
 	})
 	return opts

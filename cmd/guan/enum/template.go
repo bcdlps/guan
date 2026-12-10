@@ -79,7 +79,7 @@ func ({{ .Receiver }} *{{ .TypeName }}) UnmarshalText(data []byte) error {
 	return guan.EnumUnmarshalText({{ .ValuesVar }}, data, {{ .Receiver }})
 }
 
-func {{ .OptionsFunc }}() []guan.Option {
+func {{ .OptionsFunc }}() []guan.EnumOption {
 	return guan.EnumOptions({{ .NamesVar }})
 }
 `))

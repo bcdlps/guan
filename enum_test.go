@@ -171,7 +171,7 @@ func TestEnumMarshalTextInvalid(t *testing.T) {
 
 func TestEnumOptions(t *testing.T) {
 	got := EnumOptions(testNames)
-	want := []Option{
+	want := []EnumOption{
 		{Value: -1, Label: "deleted"},
 		{Value: 1, Label: "pending"},
 		{Value: 2, Label: "paid"},
@@ -193,7 +193,7 @@ func TestEnumOptionsUint64(t *testing.T) {
 	}
 
 	got := EnumOptions(names)
-	want := []Option{
+	want := []EnumOption{
 		{Value: 2, Label: "low"},
 		{Value: 10, Label: "high"},
 	}
